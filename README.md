@@ -1,0 +1,28 @@
+# Three-way invoice matching
+
+Independent SAP workflow simulation using Python and SQLite. All fixtures are synthetic. No SAP tenant, proprietary APIs or live postings are involved.
+
+## Business requirement
+
+Block settlement for duplicate vendor references, quantity discrepancies or invoice values outside a 1% tolerance. Each row represents a separate PO.
+
+## Run locally
+
+Use Python 3.11+ with SQLite JSON and window functions. No packages to install.
+
+    python -m unittest -v
+    python app.py
+
+Open http://127.0.0.1:8080 and stop with Ctrl+C. Run one workspace at a time. On the first launch, use python app.py 100000 for a larger batch. Subsequent runs reuse demo.db. Back it up before changing the schema. This is a single-user local demo without authentication.
+
+## Acceptance walkthrough
+
+1. Inspect the newest case. Expect **Quantity hold** and expected = 1000.
+2. Edit that case and set **received** to **10**. Expect **Payable**.
+3. Filter by the new status, export the results and verify the latest audit entry. Adding a second copy may affect duplicate checks.
+
+## Design
+
+The form validates whole nonnegative numbers. Monetary inputs use whole INR. Each SQLite transaction writes a case and a trigger records its values. The report view in schema.sql computes results on demand. The dashboard and CSV share this view. Large batches can make interactive queries slower. Input order is vendor, invoice, ordered, received, billed, unit_price, total.
+
+The generated scenarios intentionally include inconsistent inputs for exception testing. Business rules are simplified assumptions for this exercise. Review them with process owners before any real implementation.
