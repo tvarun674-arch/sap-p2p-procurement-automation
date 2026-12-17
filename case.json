@@ -1,0 +1,22 @@
+[
+  "Three-way invoice matching",
+  "Block settlement for duplicate vendor references, quantity discrepancies or invoice values outside a 1% tolerance. Each row represents a separate PO.",
+  [
+    "vendor",
+    "invoice",
+    "ordered",
+    "received",
+    "billed",
+    "unit_price",
+    "total"
+  ],
+  [
+    14,
+    800,
+    10,
+    9,
+    10,
+    100,
+    1000
+  ]
+]
